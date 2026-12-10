@@ -5,29 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Name/Value Manager</title>
+
+    <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="media.css">
 </head>
 <body>
 
 <div class="wrapper">
+
     <h1>Test</h1>
 
-    <div class="pair-add">
-        <label for="pair">Name/Value Pair</label>
-        <input type="text" placeholder="Name=Value" id="pair">
 
-        <button id="add-btn">Add</button>
+    <!------------------- Pair ------------------->
+
+    <div class="wrapper__pair-add">
+
+        <div class="pair-add__block">
+            <label for="pair">Name/Value Pair</label>
+            <input type="text" placeholder="Name=Value" id="pair">
+        </div>
+
+        <button id="add-btn" class="btn__block btn__style">Add</button>
+
     </div>
 
-    <div class="pair-list">
-        <label for="pair-list">Name/Value Pair List</label>
 
-        <select id="pair-list" multiple size="10">
-        </select>
+    <!------------------- Pair List ------------------->
 
-        <button id="sort-name-btn">Sort by Name</button>
-        <button id="sort-value-btn">Sort by Value</button>
-        <button id="delete-btn">Delete</button>
+    <div class="wrapper__pair-list">
+
+        <div class="pair-list__block">
+            <label for="pair-list">Name/Value Pair List</label>
+
+            <select id="pair-list" multiple size="10">
+            </select>
+        </div>
+
+        <div class="pair-list__buttons">
+            <button id="sort-name-btn" class="btn__style">Sort by Name</button>
+            <button id="sort-value-btn" class="btn__style">Sort by Value</button>
+            <button id="delete-btn" class="btn__style">Delete</button>
+        </div>
+
     </div>
 
 

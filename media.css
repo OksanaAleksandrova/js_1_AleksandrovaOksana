@@ -1,0 +1,18 @@
+@media (max-width: 600px) {
+
+    .wrapper {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    .wrapper__pair-add,
+    .wrapper__pair-list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .pair-list__buttons {
+        margin-top: 0;
+    }
+
+}

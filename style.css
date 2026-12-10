@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-style: normal;
+    line-height: normal;
+    background-color: #4784af;
+}
+
+
+.wrapper {
+    max-width: 600px;
+    margin: 100px auto;
+    padding: 50px;
+    background-color: #f8f8f8;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+h1 {
+    font-size: 22px;
+}
+
+
+/*----------------- Pair -------------------*/
+
+.wrapper__pair-add {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.pair-add__block {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/*----------------- Pair List -------------------*/
+
+.wrapper__pair-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.pair-list__block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+
+/*----------------- Forms Inputs -------------------*/
+
+label {
+    color: dimgrey;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+input, select {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    padding: 5px;
+    font-family: inherit;
+}
+
+select {
+    min-height: 200px;
+    background-color: #fff;
+}
+
+
+/*----------------- Buttons -------------------*/
+
+.btn__block {
+    width: fit-content;
+
+    display: flex;
+    align-items: flex-start;
+    align-self: start;
+    margin: 20px 0 0 0;
+}
+
+.pair-list__buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0 0 0;
+}
+
+.btn__style {
+    border-radius: 3px;
+    border: 1px solid grey;
+
+    background: #e0e0e0;
+    background: linear-gradient(0deg, rgba(224, 224, 224, 1) 0%, rgba(255, 255, 255, 1) 100%);
+    padding: 5px 10px;
+
+    font-weight: 600;
+    text-transform: capitalize;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn__style:hover {
+    background: #d0d0d0;
+}
+
+#delete-btn {
+    margin-top: 20px;
+}
+
+
+
+
