@@ -5,7 +5,6 @@ const sortNameButton = document.getElementById('sort-name-btn');
 const sortValueButton = document.getElementById('sort-value-btn');
 
 
-
 // ------------------- Add Button -------------------
 
 addButton.addEventListener('click', function () {
@@ -14,7 +13,6 @@ addButton.addEventListener('click', function () {
 
     const name = parts[0].trim();
     const value = parts[1].trim();
-
 
 
     // ------------------- Pair Validation -------------------
@@ -32,7 +30,6 @@ addButton.addEventListener('click', function () {
     }
 
 
-
     // ------------------- Add to the Pair List -------------------
 
     const option = document.createElement('option');
@@ -46,46 +43,61 @@ addButton.addEventListener('click', function () {
 });
 
 
-
-
-
 // ------------------- Sort by Name Button -------------------
 
-sortNameButton.addEventListener('click', function() {
+sortNameButton.addEventListener('click', function () {
 
     const options = [...pairList.options];
 
 
-    options.sort(function(a, b) {
+    options.sort(function (a, b) {
         return a.value.split('=')[0].localeCompare(b.value.split('=')[0]);
     });
 
 
-    options.forEach(function(option) {
+    options.forEach(function (option) {
         pairList.appendChild(option);
     });
 
 
 });
-
-
 
 
 // ------------------- Sort by Value Button -------------------
 
-sortValueButton.addEventListener('click', function() {
+sortValueButton.addEventListener('click', function () {
 
     const options = [...pairList.options];
 
 
-    options.sort(function(a, b) {
-        return a.value.split('=')[1].localeCompare(b.value.split('=')[1]);
+    options.sort(function (a, b) {
+
+        const aValue = a.value.split('=')[1];
+        const bValue = b.value.split('=')[1];
+
+        const aIsNumber = /^[0-9]+$/.test(aValue);
+        const bIsNumber = /^[0-9]+$/.test(bValue);
+
+        if (aIsNumber && bIsNumber) {
+            return Number(aValue) - Number(bValue);
+        }
+
+        if (aIsNumber) {
+            return -1;
+        } else if (bIsNumber) {
+            return 1;
+        }
+
+        return aValue.localeCompare(bValue);
     });
 
 
-    options.forEach(function(option) {
+    options.forEach(function (option) {
         pairList.appendChild(option);
     });
 
 
 });
+
+
+// ------------------- Delete Button -------------------
