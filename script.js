@@ -65,11 +65,9 @@ sortNameButton.addEventListener('click', function () {
 
     });
 
-
     options.forEach(function (option) {
         pairList.appendChild(option);
     });
-
 
 });
 
