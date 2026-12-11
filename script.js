@@ -29,6 +29,12 @@ addButton.addEventListener('click', function () {
         return;
     }
 
+        // Сделать всплывающие окна с ошибкой. 'Fill out both parts' 'Name or Value is invalid'
+        // Если пользователь введёт Name без =
+        // Если введёт Name=100=200
+        // Перед извлечением Name и Value нужно проверить, что parts.length === 2.
+
+
 
     // ------------------- Add to the Pair List -------------------
 
@@ -51,7 +57,12 @@ sortNameButton.addEventListener('click', function () {
 
 
     options.sort(function (a, b) {
-        return a.value.split('=')[0].localeCompare(b.value.split('=')[0]);
+
+        const aName = a.value.split('=')[0];
+        const bName = b.value.split('=')[0];
+
+        return aName.localeCompare(bName, undefined, { numeric: true });
+
     });
 
 
