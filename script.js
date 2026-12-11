@@ -38,6 +38,7 @@ addButton.addEventListener('click', function () {
     const option = document.createElement('option');
     option.value = `${name}=${value}`;
     option.textContent = `${name}=${value}`;
+
     pairList.appendChild(option);
 
     pairInput.value = '';
@@ -53,14 +54,38 @@ addButton.addEventListener('click', function () {
 sortNameButton.addEventListener('click', function() {
 
     const options = [...pairList.options];
+
+
     options.sort(function(a, b) {
-        return a.value.localeCompare(b.value);
+        return a.value.split('=')[0].localeCompare(b.value.split('=')[0]);
     });
+
 
     options.forEach(function(option) {
         pairList.appendChild(option);
     });
 
 
-    console.log(options);
+});
+
+
+
+
+// ------------------- Sort by Value Button -------------------
+
+sortValueButton.addEventListener('click', function() {
+
+    const options = [...pairList.options];
+
+
+    options.sort(function(a, b) {
+        return a.value.split('=')[1].localeCompare(b.value.split('=')[1]);
+    });
+
+
+    options.forEach(function(option) {
+        pairList.appendChild(option);
+    });
+
+
 });
