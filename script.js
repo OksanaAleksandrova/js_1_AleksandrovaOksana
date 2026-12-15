@@ -11,29 +11,29 @@ addButton.addEventListener('click', function () {
 
     const parts = pairInput.value.split('=');
 
+    if (parts.length !== 2) {
+        alert('Please use the format: Name=Value');
+        return;
+    }
+
     const name = parts[0].trim();
     const value = parts[1].trim();
 
 
     // ------------------- Pair Validation -------------------
 
+
     if (name === '' || value === '') {
-        console.log('Fill out both parts');
+        alert('Both Name and Value are required');
         return;
     }
 
     const isNameValid = /^[a-zA-Z0-9]+$/.test(name);
     const isValueValid = /^[a-zA-Z0-9]+$/.test(value);
     if (!isNameValid || !isValueValid) {
-        console.log('Name or Value is invalid');
+        alert('Name and Value can contain only letters and numbers');
         return;
     }
-
-        // Сделать всплывающие окна с ошибкой. 'Fill out both parts' 'Name or Value is invalid'
-        // Если пользователь введёт Name без =
-        // Если введёт Name=100=200
-        // Перед извлечением Name и Value нужно проверить, что parts.length === 2.
-
 
 
     // ------------------- Add to the Pair List -------------------
@@ -61,7 +61,7 @@ sortNameButton.addEventListener('click', function () {
         const aName = a.value.split('=')[0];
         const bName = b.value.split('=')[0];
 
-        return aName.localeCompare(bName, undefined, { numeric: true });
+        return aName.localeCompare(bName, undefined, {numeric: true});
 
     });
 
