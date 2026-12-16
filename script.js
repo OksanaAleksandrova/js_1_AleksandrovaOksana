@@ -3,6 +3,7 @@ const addButton = document.getElementById('add-btn');
 const pairList = document.getElementById('pair-list');
 const sortNameButton = document.getElementById('sort-name-btn');
 const sortValueButton = document.getElementById('sort-value-btn');
+const deleteButton = document.getElementById('delete-btn');
 
 
 // ------------------- Add Button -------------------
@@ -43,7 +44,6 @@ addButton.addEventListener('click', function () {
     option.textContent = `${name}=${value}`;
 
     pairList.appendChild(option);
-
     pairInput.value = '';
 
 });
@@ -61,6 +61,7 @@ sortNameButton.addEventListener('click', function () {
         const aName = a.value.split('=')[0];
         const bName = b.value.split('=')[0];
 
+        // Sorting that takes into account numbers within names (e.g., item1)
         return aName.localeCompare(bName, undefined, {numeric: true});
 
     });
@@ -74,29 +75,37 @@ sortNameButton.addEventListener('click', function () {
 
 // ------------------- Sort by Value Button -------------------
 
+// Sort the pairs by Value:
+// - sort numeric values as numbers;
+// - place numeric values before text values;
+// - sort text values alphabetically.
+
 sortValueButton.addEventListener('click', function () {
 
     const options = [...pairList.options];
-
 
     options.sort(function (a, b) {
 
         const aValue = a.value.split('=')[1];
         const bValue = b.value.split('=')[1];
 
+        // Checking whether the values are numbers
         const aIsNumber = /^[0-9]+$/.test(aValue);
         const bIsNumber = /^[0-9]+$/.test(bValue);
 
+        // If both values are numeric
         if (aIsNumber && bIsNumber) {
             return Number(aValue) - Number(bValue);
         }
 
+        // If only one value is numeric
         if (aIsNumber) {
             return -1;
         } else if (bIsNumber) {
             return 1;
         }
 
+        // If both values are text
         return aValue.localeCompare(bValue);
     });
 
@@ -110,3 +119,13 @@ sortValueButton.addEventListener('click', function () {
 
 
 // ------------------- Delete Button -------------------
+
+deleteButton.addEventListener('click', function () {
+
+    const options = [...pairList.selectedOptions];
+
+    options.forEach(function (option) {
+        option.remove();
+    });
+
+});
