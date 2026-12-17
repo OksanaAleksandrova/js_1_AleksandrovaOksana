@@ -66,8 +66,8 @@ addForm.addEventListener('submit', function (event) {
     // ------------------- Add to the Pair List -------------------
 
     const option = document.createElement('option');
-    option.value = `${name}=${value}`;
-    option.textContent = `${name}=${value}`;
+    option.value = newPair;
+    option.textContent = newPair;
     pairList.appendChild(option);
 
     pairInput.value = '';
@@ -139,8 +139,8 @@ sortValueButton.addEventListener('click', function () {
             return 1;
         }
 
-        // If both values are text
-        return aValue.localeCompare(bValue);
+        // If both values are text (digits inside text are compared as numbers: item2 before item10)
+        return aValue.localeCompare(bValue, undefined, {numeric: true});
     });
 
 
