@@ -21,16 +21,29 @@
 
     <!------------------- Pair ------------------->
 
-    <div class="wrapper__pair-add">
+    <!--    <div class="wrapper__pair-add">-->
+
+    <!--        <div class="pair-add__block">-->
+    <!--            <label for="pair">Name/Value Pair</label>-->
+    <!--            <input type="text" placeholder="Name=Value" id="pair">-->
+    <!--        </div>-->
+
+    <!--        <button id="add-btn" class="btn__block btn__style">Add</button>-->
+
+    <!--    </div>-->
+
+    <form id="add-form" class="wrapper__pair-add" novalidate>
 
         <div class="pair-add__block">
             <label for="pair">Name/Value Pair</label>
-            <input type="text" placeholder="Name=Value" id="pair">
+            <input type="text" placeholder="Name=Value" id="pair"
+                   autocomplete="off" aria-describedby="error-message">
+            <p id="error-message" class="error" role="alert"></p>
         </div>
 
-        <button id="add-btn" class="btn__block btn__style">Add</button>
+        <button type="submit" id="add-btn" class="btn__block btn__style">Add</button>
 
-    </div>
+    </form>
 
 
     <!------------------- Pair List ------------------->

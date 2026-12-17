@@ -41,6 +41,23 @@ h1 {
 }
 
 
+/*----------------- Error -------------------*/
+
+.error {
+    color: #c0392b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.error:empty {
+    display: none;
+}
+
+input.invalid {
+    border-color: #c0392b;
+}
+
+
 /*----------------- Pair List -------------------*/
 
 .wrapper__pair-list {
