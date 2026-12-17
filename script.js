@@ -23,12 +23,23 @@ function clearError() {
 pairInput.addEventListener('input', clearError);
 
 
+// ------------------- Sorting Helper -------------------
+
+// Puts the sorted options back into the list
+function renderOptions(options) {
+    options.forEach(function (option) {
+        pairList.appendChild(option);
+    });
+}
+
+
 // ------------------- Add Pair (button click or Enter) -------------------
 
 addForm.addEventListener('submit', function (event) {
 
     event.preventDefault();
 
+    // Split the text into name and value
     const parts = pairInput.value.split('=');
     if (parts.length !== 2) {
         showError('Please use the format: Name=Value');
@@ -42,6 +53,7 @@ addForm.addEventListener('submit', function (event) {
         return;
     }
 
+    // Only Latin letters and digits are allowed
     const isNameValid = /^[a-zA-Z0-9]+$/.test(name);
     const isValueValid = /^[a-zA-Z0-9]+$/.test(value);
     if (!isNameValid || !isValueValid) {
@@ -63,8 +75,7 @@ addForm.addEventListener('submit', function (event) {
     }
 
 
-    // ------------------- Add to the Pair List -------------------
-
+    // Add the pair to the list
     const option = document.createElement('option');
     option.value = newPair;
     option.textContent = newPair;
@@ -73,16 +84,6 @@ addForm.addEventListener('submit', function (event) {
     pairInput.value = '';
     pairInput.focus(); // ready for the next entry
 });
-
-
-// ------------------- Sorting Helper -------------------
-
-// Puts the sorted options back into the list
-function renderOptions(options) {
-    options.forEach(function (option) {
-        pairList.appendChild(option);
-    });
-}
 
 
 // ------------------- Sort by Name Button -------------------
@@ -97,7 +98,7 @@ sortNameButton.addEventListener('click', function () {
         const aName = a.value.split('=')[0];
         const bName = b.value.split('=')[0];
 
-        // Sorting that takes into account numbers within names (e.g., item1)
+        // Numbers within names are compared as numbers (item2 before item10)
         return aName.localeCompare(bName, undefined, {numeric: true});
 
     });
@@ -110,9 +111,8 @@ sortNameButton.addEventListener('click', function () {
 // ------------------- Sort by Value Button -------------------
 
 // Sort the pairs by Value:
-// - sort numeric values as numbers;
-// - place numeric values before text values;
-// - sort text values alphabetically.
+// - numeric values are sorted as numbers and placed before text values;
+// - text values are sorted alphabetically.
 
 sortValueButton.addEventListener('click', function () {
 
