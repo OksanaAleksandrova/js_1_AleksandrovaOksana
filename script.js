@@ -1,38 +1,64 @@
 const pairInput = document.getElementById('pair');
-const addButton = document.getElementById('add-btn');
+const addForm = document.getElementById('add-form');
+const errorMessage = document.getElementById('error-message');
 const pairList = document.getElementById('pair-list');
 const sortNameButton = document.getElementById('sort-name-btn');
 const sortValueButton = document.getElementById('sort-value-btn');
 const deleteButton = document.getElementById('delete-btn');
 
+// ------------------- Error Helpers -------------------
 
-// ------------------- Add Button -------------------
+function showError(message) {
+    errorMessage.textContent = message;
+    pairInput.classList.add('invalid');
+    pairInput.focus();
+}
 
-addButton.addEventListener('click', function () {
+function clearError() {
+    errorMessage.textContent = '';
+    pairInput.classList.remove('invalid');
+}
+
+// The error disappears as soon as the user starts typing again
+pairInput.addEventListener('input', clearError);
+
+
+// ------------------- Add Pair (button click or Enter) -------------------
+
+addForm.addEventListener('submit', function (event) {
+
+    event.preventDefault();
 
     const parts = pairInput.value.split('=');
-
     if (parts.length !== 2) {
-        alert('Please use the format: Name=Value');
+        showError('Please use the format: Name=Value');
         return;
     }
 
     const name = parts[0].trim();
     const value = parts[1].trim();
-
-
-    // ------------------- Pair Validation -------------------
-
-
     if (name === '' || value === '') {
-        alert('Both Name and Value are required');
+        showError('Both Name and Value are required');
         return;
     }
 
     const isNameValid = /^[a-zA-Z0-9]+$/.test(name);
     const isValueValid = /^[a-zA-Z0-9]+$/.test(value);
     if (!isNameValid || !isValueValid) {
-        alert('Name and Value can contain only letters and numbers');
+        showError('Name and Value can contain only Latin letters and numbers');
+        return;
+    }
+
+
+    // Do not add a pair that is already in the list
+    const newPair = `${name}=${value}`;
+    const options = [...pairList.options];
+    const isDuplicate = options.some(function (option) {
+        return option.value === newPair;
+    });
+
+    if (isDuplicate) {
+        showError('This pair is already in the list');
         return;
     }
 
@@ -42,11 +68,21 @@ addButton.addEventListener('click', function () {
     const option = document.createElement('option');
     option.value = `${name}=${value}`;
     option.textContent = `${name}=${value}`;
-
     pairList.appendChild(option);
-    pairInput.value = '';
 
+    pairInput.value = '';
+    pairInput.focus(); // ready for the next entry
 });
+
+
+// ------------------- Sorting Helper -------------------
+
+// Puts the sorted options back into the list
+function renderOptions(options) {
+    options.forEach(function (option) {
+        pairList.appendChild(option);
+    });
+}
 
 
 // ------------------- Sort by Name Button -------------------
@@ -66,9 +102,7 @@ sortNameButton.addEventListener('click', function () {
 
     });
 
-    options.forEach(function (option) {
-        pairList.appendChild(option);
-    });
+    renderOptions(options);
 
 });
 
@@ -110,10 +144,7 @@ sortValueButton.addEventListener('click', function () {
     });
 
 
-    options.forEach(function (option) {
-        pairList.appendChild(option);
-    });
-
+    renderOptions(options);
 
 });
 

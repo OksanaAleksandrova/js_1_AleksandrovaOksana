@@ -21,27 +21,16 @@
 
     <!------------------- Pair ------------------->
 
-    <!--    <div class="wrapper__pair-add">-->
-
-    <!--        <div class="pair-add__block">-->
-    <!--            <label for="pair">Name/Value Pair</label>-->
-    <!--            <input type="text" placeholder="Name=Value" id="pair">-->
-    <!--        </div>-->
-
-    <!--        <button id="add-btn" class="btn__block btn__style">Add</button>-->
-
-    <!--    </div>-->
-
     <form id="add-form" class="wrapper__pair-add" novalidate>
 
-        <div class="pair-add__block">
-            <label for="pair">Name/Value Pair</label>
-            <input type="text" placeholder="Name=Value" id="pair"
-                   autocomplete="off" aria-describedby="error-message">
-            <p id="error-message" class="error" role="alert"></p>
-        </div>
+        <label for="pair">Name/Value Pair</label>
 
-        <button type="submit" id="add-btn" class="btn__block btn__style">Add</button>
+        <input type="text" placeholder="Name=Value" id="pair"
+               autocomplete="off" aria-describedby="error-message">
+
+        <button type="submit" id="add-btn" class="btn__style">Add</button>
+
+        <p id="error-message" class="error" role="alert"></p>
 
     </form>
 
@@ -50,11 +39,9 @@
 
     <div class="wrapper__pair-list">
 
-        <div class="pair-list__block">
-            <label for="pair-list">Name/Value Pair List</label>
+        <label for="pair-list">Name/Value Pair List</label>
 
-            <select id="pair-list" multiple size="10"></select>
-        </div>
+        <select id="pair-list" multiple size="10"></select>
 
         <div class="pair-list__buttons">
             <button id="sort-name-btn" class="btn__style">Sort by Name</button>
